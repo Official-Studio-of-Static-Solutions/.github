@@ -1,108 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190" role="img" aria-label="Decompilation and Publishing Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="Static Solutions Decompilation Pipeline">
   <defs>
-    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0b0f17"/>
-      <stop offset="50%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0b0f17"/>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02050d"/>
+      <stop offset="50%" stop-color="#071024"/>
+      <stop offset="100%" stop-color="#02040a"/>
     </linearGradient>
 
-    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#c084fc"/>
+    <linearGradient id="plateFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1832" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#060c1a" stop-opacity="0.98"/>
     </linearGradient>
+
+    <linearGradient id="chromeEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+
+    <linearGradient id="conduitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <radialGradient id="nodeFlare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="pipeClip">
+      <rect x="0" y="0" width="1200" height="240" rx="16"/>
+    </clipPath>
 
     <style>
-      .node-title {
+      .hdr {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 12px;
         font-weight: 700;
-        fill: #f1f5f9;
-        letter-spacing: 0.6px;
+        letter-spacing: 3px;
+        fill: #64748b;
       }
-      .node-sub {
+      .stage-id {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 10px;
-        fill: #94a3b8;
-      }
-      .step-num {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 9.5px;
+        font-size: 11px;
         font-weight: 700;
+        letter-spacing: 2px;
         fill: #38bdf8;
       }
-      @keyframes flow {
-        0% { stroke-dashoffset: 24; }
-        100% { stroke-dashoffset: 0; }
+      .stage-name {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        fill: #f8fafc;
       }
-      @keyframes nodePulse {
-        0%, 100% { stroke-opacity: 0.45; }
-        50% { stroke-opacity: 0.95; }
+      .stage-desc {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        fill: #94a3b8;
       }
-      @keyframes packet {
-        0% { cx: 185; opacity: 0; }
+      @keyframes streamDash {
+        from { stroke-dashoffset: 32; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes packetRun {
+        0% { cx: 160; opacity: 0; }
         10% { opacity: 1; }
         90% { opacity: 1; }
-        100% { cx: 715; opacity: 0; }
+        100% { cx: 1038; opacity: 0; }
       }
-      .track {
-        stroke-dasharray: 6 6;
-        animation: flow 1.2s linear infinite;
+      @keyframes stageGlow {
+        0%, 100% { stroke-opacity: 0.35; }
+        25% { stroke-opacity: 1; }
+        50% { stroke-opacity: 0.35; }
       }
-      .box-a { animation: nodePulse 3.6s ease-in-out infinite 0s; }
-      .box-b { animation: nodePulse 3.6s ease-in-out infinite 0.9s; }
-      .box-c { animation: nodePulse 3.6s ease-in-out infinite 1.8s; }
-      .box-d { animation: nodePulse 3.6s ease-in-out infinite 2.7s; }
-      .pkt { animation: packet 4s linear infinite; }
+      .stream { stroke-dasharray: 8 8; animation: streamDash 1.1s linear infinite; }
+      .pulse-pkt { animation: packetRun 4.4s linear infinite; }
+      .s1 { animation: stageGlow 4.4s ease-in-out infinite 0s; }
+      .s2 { animation: stageGlow 4.4s ease-in-out infinite 1.1s; }
+      .s3 { animation: stageGlow 4.4s ease-in-out infinite 2.2s; }
+      .s4 { animation: stageGlow 4.4s ease-in-out infinite 3.3s; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="896" height="186" rx="12" fill="url(#pbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <g clip-path="url(#pipeClip)">
+    <rect x="0" y="0" width="1200" height="240" fill="url(#pipeBg)"/>
 
-  <text x="28" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b" letter-spacing="1.5">
-    PIPELINE // FROM BINARY TO RELEASE
-  </text>
+    <!-- Subtle diagonal cosmic streaks -->
+    <line x1="-40" y1="240" x2="290" y2="0" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.16"/>
+    <line x1="910" y1="240" x2="1240" y2="0" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.16"/>
 
-  <!-- Connector track -->
-  <line x1="185" y1="102" x2="715" y2="102" stroke="#1e293b" stroke-width="2"/>
-  <line x1="185" y1="102" x2="715" y2="102" stroke="url(#lineGrad)" stroke-width="2" class="track"/>
+    <!-- Subtle stars -->
+    <g fill="#e0f2fe" opacity="0.45">
+      <circle cx="95" cy="36" r="1.2"/>
+      <circle cx="445" cy="28" r="1.4"/>
+      <circle cx="790" cy="32" r="1.2"/>
+      <circle cx="1095" cy="40" r="1.5"/>
+      <circle cx="290" cy="220" r="1.2"/>
+      <circle cx="885" cy="218" r="1.3"/>
+    </g>
 
-  <!-- Moving data packet -->
-  <circle cy="102" r="4.5" fill="#38bdf8" class="pkt"/>
+    <!-- Header -->
+    <text x="600" y="34" text-anchor="middle" class="hdr">EXECUTION PIPELINE  //  TARGET TO PUBLIC ARCHIVE</text>
 
-  <!-- Node 1: Acquire -->
-  <g>
-    <rect x="28" y="56" width="175" height="92" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3" class="box-a"/>
-    <text x="44" y="77" class="step-num">01 // ACQUIRE</text>
-    <text x="44" y="101" class="node-title">MC CLIENTS &amp; APPS</text>
-    <text x="44" y="121" class="node-sub">JARs, Mixins, Native</text>
-    <text x="44" y="135" class="node-sub">DLLs &amp; Loaders</text>
+    <!-- Main energy conduit -->
+    <line x1="160" y1="131" x2="1038" y2="131" stroke="#1e293b" stroke-width="2.5"/>
+    <line x1="160" y1="131" x2="1038" y2="131" stroke="url(#conduitGrad)" stroke-width="2" class="stream"/>
+    <circle cy="131" r="10" fill="url(#nodeFlare)" class="pulse-pkt"/>
+    <circle cy="131" r="3.5" fill="#ffffff" class="pulse-pkt"/>
+
+    <!-- Stage 01 -->
+    <g>
+      <polygon points="50,64 286,64 286,184 272,198 36,198 36,78" fill="url(#plateFill)" stroke="url(#chromeEdge)" stroke-width="1.6" class="s1"/>
+      <polygon points="52,64 118,64 106,68 48,68" fill="#e2e8f0" opacity="0.8"/>
+      <text x="58" y="94" class="stage-id">01 // ACQUIRE</text>
+      <text x="58" y="126" class="stage-name">MC Clients &amp; Apps</text>
+      <text x="58" y="152" class="stage-desc">JARs · Mixin Targets</text>
+      <text x="58" y="172" class="stage-desc">Native PE / DLLs</text>
+    </g>
+
+    <!-- Stage 02 -->
+    <g>
+      <polygon points="342,64 578,64 578,184 564,198 328,198 328,78" fill="url(#plateFill)" stroke="url(#chromeEdge)" stroke-width="1.6" class="s2"/>
+      <polygon points="344,64 410,64 398,68 340,68" fill="#e2e8f0" opacity="0.8"/>
+      <text x="350" y="94" class="stage-id">02 // DECOMPILE</text>
+      <text x="350" y="126" class="stage-name">Unpack &amp; Strip</text>
+      <text x="350" y="152" class="stage-desc">String Decryption</text>
+      <text x="350" y="172" class="stage-desc">Flow &amp; AST Recovery</text>
+    </g>
+
+    <!-- Stage 03 -->
+    <g>
+      <polygon points="634,64 870,64 870,184 856,198 620,198 620,78" fill="url(#plateFill)" stroke="url(#chromeEdge)" stroke-width="1.6" class="s3"/>
+      <polygon points="636,64 702,64 690,68 632,68" fill="#e2e8f0" opacity="0.8"/>
+      <text x="642" y="94" class="stage-id">03 // AUDIT</text>
+      <text x="642" y="126" class="stage-name">Remap &amp; Verify</text>
+      <text x="642" y="152" class="stage-desc">Clean Symbol Tree</text>
+      <text x="642" y="172" class="stage-desc">Zero Hidden Loaders</text>
+    </g>
+
+    <!-- Stage 04 -->
+    <g>
+      <polygon points="926,64 1162,64 1162,184 1148,198 912,198 912,78" fill="url(#plateFill)" stroke="url(#chromeEdge)" stroke-width="1.6" class="s4"/>
+      <polygon points="928,64 994,64 982,68 924,68" fill="#e2e8f0" opacity="0.8"/>
+      <text x="934" y="94" class="stage-id">04 // PUBLISH</text>
+      <text x="934" y="126" class="stage-name">Trillium &amp; Portal</text>
+      <text x="934" y="152" class="stage-desc">Live on Trillium</text>
+      <text x="934" y="172" class="stage-desc">Own Web Page Soon</text>
+    </g>
   </g>
 
-  <!-- Node 2: Decompile -->
-  <g>
-    <rect x="251" y="56" width="175" height="92" rx="10" fill="#0f172a" stroke="#6366f1" stroke-width="1.3" class="box-b"/>
-    <text x="267" y="77" class="step-num" style="fill:#818cf8">02 // DECOMPILE</text>
-    <text x="267" y="101" class="node-title">UNPACK &amp; DEOBF</text>
-    <text x="267" y="121" class="node-sub">String Decrypt, Flow</text>
-    <text x="267" y="135" class="node-sub">Recovery &amp; AST</text>
-  </g>
-
-  <!-- Node 3: Audit & Clean -->
-  <g>
-    <rect x="474" y="56" width="175" height="92" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.3" class="box-c"/>
-    <text x="490" y="77" class="step-num" style="fill:#c084fc">03 // AUDIT</text>
-    <text x="490" y="101" class="node-title">REMAP &amp; VERIFY</text>
-    <text x="490" y="121" class="node-sub">Clean Source, Zero</text>
-    <text x="490" y="135" class="node-sub">Malware / Telemetry</text>
-  </g>
-
-  <!-- Node 4: Publish -->
-  <g>
-    <rect x="697" y="56" width="175" height="92" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.3" class="box-d"/>
-    <text x="713" y="77" class="step-num" style="fill:#22d3ee">04 // PUBLISH</text>
-    <text x="713" y="101" class="node-title">TRILLIUM SOLUTION</text>
-    <text x="713" y="121" class="node-sub">Live Now on Trillium</text>
-    <text x="713" y="135" class="node-sub">+ Own Portal (Soon)</text>
-  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="238.5" rx="16" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 </svg>

@@ -1,22 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 24" width="900" height="24" role="img" aria-label="Divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 36" width="1200" height="36" role="img" aria-label="Section Divider">
   <defs>
-    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.7"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.9"/>
-      <stop offset="75%" stop-color="#c084fc" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    <linearGradient id="divBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#02040a" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#0ea5e9" stop-opacity="0.35"/>
+      <stop offset="46%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="54%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#0ea5e9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#02040a" stop-opacity="0"/>
     </linearGradient>
+
+    <radialGradient id="divFlare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
     <style>
-      @keyframes shimmer {
+      @keyframes slideSpark {
         0% { transform: translateX(-180px); opacity: 0; }
-        20% { opacity: 1; }
-        80% { opacity: 1; }
-        100% { transform: translateX(900px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(1200px); opacity: 0; }
       }
-      .spark { animation: shimmer 3.6s ease-in-out infinite; }
+      @keyframes gemPulse {
+        0%, 100% { opacity: 0.75; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.12); }
+      }
+      .div-spark { animation: slideSpark 4.5s ease-in-out infinite; }
+      .gem { transform-origin: 600px 18px; animation: gemPulse 3.2s ease-in-out infinite; }
     </style>
   </defs>
-  <rect x="0" y="11" width="900" height="2" fill="url(#divGrad)"/>
-  <rect x="0" y="10" width="90" height="4" rx="2" fill="#38bdf8" opacity="0.85" class="spark"/>
+
+  <!-- Main horizon beam -->
+  <rect x="40" y="17" width="1120" height="2" fill="url(#divBeam)"/>
+
+  <!-- Fine accent rails around center -->
+  <line x1="470" y1="12" x2="560" y2="12" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35"/>
+  <line x1="640" y1="12" x2="730" y2="12" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35"/>
+  <line x1="470" y1="24" x2="560" y2="24" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35"/>
+  <line x1="640" y1="24" x2="730" y2="24" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35"/>
+
+  <!-- Gliding pulse -->
+  <ellipse cx="0" cy="18" rx="64" ry="5" fill="url(#divFlare)" class="div-spark"/>
+
+  <!-- Center chrome-cyan diamond core -->
+  <g class="gem">
+    <polygon points="600,7 611,18 600,29 589,18" fill="#040814" stroke="#cbd5e1" stroke-width="1.6"/>
+    <polygon points="600,12 606,18 600,24 594,18" fill="#38bdf8"/>
+  </g>
 </svg>
