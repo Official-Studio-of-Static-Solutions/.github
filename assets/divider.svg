@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 24" width="900" height="24" role="img" aria-label="Divider">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#c084fc" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @keyframes shimmer {
+        0% { transform: translateX(-180px); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(900px); opacity: 0; }
+      }
+      .spark { animation: shimmer 3.6s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="0" y="11" width="900" height="2" fill="url(#divGrad)"/>
+  <rect x="0" y="10" width="90" height="4" rx="2" fill="#38bdf8" opacity="0.85" class="spark"/>
+</svg>
