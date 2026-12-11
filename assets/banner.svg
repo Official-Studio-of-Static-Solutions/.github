@@ -1,135 +1,187 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Static Solutions — Reverse Engineering &amp; Decompilation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Static Solutions — MC Clients &amp; Software Decompilation">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090b10"/>
-      <stop offset="55%" stop-color="#0f141e"/>
-      <stop offset="100%" stop-color="#090b10"/>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080e"/>
+      <stop offset="50%" stop-color="#0d1320"/>
+      <stop offset="100%" stop-color="#06080e"/>
     </linearGradient>
 
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+    <radialGradient id="centerGlow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#06080e" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8"/>
       <stop offset="50%" stop-color="#818cf8"/>
       <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
 
-    <linearGradient id="scan" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
 
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.55"/>
+    <pattern id="microGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.65" stroke-opacity="0.45"/>
     </pattern>
 
-    <clipPath id="cardClip">
-      <rect x="2" y="2" width="896" height="256" rx="14"/>
+    <clipPath id="heroClip">
+      <rect x="3" y="3" width="1194" height="374" rx="18"/>
     </clipPath>
 
     <style>
-      .title {
+      .hero-title {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 40px;
+        font-size: 56px;
         font-weight: 800;
-        letter-spacing: 5px;
+        letter-spacing: 8px;
         fill: #f8fafc;
       }
-      .subtitle {
+      .hero-sub {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 14px;
-        letter-spacing: 1.4px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 2.2px;
+        fill: #cbd5e1;
+      }
+      .hero-dist {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        letter-spacing: 1.5px;
         fill: #94a3b8;
       }
-      .badge-text {
+      .pill-text {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 1.2px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
         fill: #38bdf8;
       }
-      .hex {
+      .hex-col {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        fill: #38bdf8;
+      }
+      .foot-strip {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 11px;
-        fill: #38bdf8;
-        opacity: 0.14;
+        letter-spacing: 1.4px;
+        fill: #64748b;
       }
       @keyframes sweep {
-        0% { transform: translateX(-300px); }
-        100% { transform: translateX(920px); }
+        0% { transform: translateX(-340px); }
+        100% { transform: translateX(1260px); }
       }
-      @keyframes pulse {
+      @keyframes pulseDot {
         0%, 100% { opacity: 1; r: 4; }
-        50% { opacity: 0.35; r: 5.5; }
+        50% { opacity: 0.3; r: 6; }
       }
-      @keyframes driftUp {
-        0% { transform: translateY(16px); opacity: 0.06; }
-        50% { opacity: 0.18; }
-        100% { transform: translateY(-16px); opacity: 0.06; }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
       }
-      @keyframes driftDown {
-        0% { transform: translateY(-14px); opacity: 0.06; }
-        50% { opacity: 0.16; }
-        100% { transform: translateY(14px); opacity: 0.06; }
+      @keyframes spinRev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
       }
-      @keyframes borderGlow {
-        0%, 100% { stroke-opacity: 0.35; }
-        50% { stroke-opacity: 0.85; }
+      @keyframes floatA {
+        0%, 100% { transform: translateY(14px); opacity: 0.10; }
+        50% { transform: translateY(-14px); opacity: 0.24; }
       }
-      .scanline { animation: sweep 5.5s linear infinite; }
-      .dot { animation: pulse 2.2s ease-in-out infinite; }
-      .col-a { animation: driftUp 7s ease-in-out infinite; }
-      .col-b { animation: driftDown 8.5s ease-in-out infinite; }
-      .frame { animation: borderGlow 4s ease-in-out infinite; }
+      @keyframes floatB {
+        0%, 100% { transform: translateY(-14px); opacity: 0.10; }
+        50% { transform: translateY(14px); opacity: 0.24; }
+      }
+      @keyframes barPulse {
+        0%, 100% { opacity: 0.75; }
+        50% { opacity: 1; }
+      }
+      @keyframes frameBreath {
+        0%, 100% { stroke-opacity: 0.4; }
+        50% { stroke-opacity: 0.9; }
+      }
+      .scan { animation: sweep 6s linear infinite; }
+      .dot { animation: pulseDot 2s ease-in-out infinite; }
+      .ring-cw { transform-origin: 600px 108px; animation: spinSlow 18s linear infinite; }
+      .ring-ccw { transform-origin: 600px 108px; animation: spinRev 12s linear infinite; }
+      .col-left { animation: floatA 8s ease-in-out infinite; }
+      .col-right { animation: floatB 9s ease-in-out infinite; }
+      .accent-bar { animation: barPulse 3s ease-in-out infinite; }
+      .outer-frame { animation: frameBreath 4s ease-in-out infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect x="2" y="2" width="896" height="256" rx="14" fill="url(#bg)"/>
-    <rect x="2" y="2" width="896" height="256" rx="14" fill="url(#grid)"/>
+  <g clip-path="url(#heroClip)">
+    <rect x="3" y="3" width="1194" height="374" rx="18" fill="url(#heroBg)"/>
+    <rect x="3" y="3" width="1194" height="374" rx="18" fill="url(#microGrid)"/>
+    <rect x="3" y="3" width="1194" height="374" rx="18" fill="url(#centerGlow)"/>
 
-    <!-- Ambient bytecode columns -->
-    <g class="col-a">
-      <text x="36" y="46" class="hex">CA FE BA BE 00 00 00 41</text>
-      <text x="36" y="68" class="hex">2A B7 00 1C 4C 2B 12 08</text>
-      <text x="36" y="90" class="hex">B6 00 24 A7 00 0B 19 04</text>
-      <text x="36" y="210" class="hex">4D 5A 90 00 03 00 00 00</text>
-      <text x="36" y="232" class="hex">48 8B 05 A1 0F 00 00 C3</text>
+    <!-- Left bytecode stream -->
+    <g class="col-left">
+      <text x="42" y="72" class="hex-col">CA FE BA BE 00 00 00 41</text>
+      <text x="42" y="96" class="hex-col">2A B7 00 1C 4C 2B 12 08</text>
+      <text x="42" y="120" class="hex-col">B6 00 24 A7 00 0B 19 04</text>
+      <text x="42" y="248" class="hex-col">4D 5A 90 00 03 00 00 00</text>
+      <text x="42" y="272" class="hex-col">48 8B 05 A1 0F 00 00 C3</text>
+      <text x="42" y="296" class="hex-col">0x7FF6A100 [UNPACKED]</text>
     </g>
 
-    <g class="col-b">
-      <text x="688" y="48" class="hex">7F 45 4C 46 02 01 01 00</text>
-      <text x="688" y="70" class="hex">B8 01 00 00 00 0F 05 90</text>
-      <text x="688" y="198" class="hex">ALoad_0  InvokeVirtual</text>
-      <text x="688" y="220" class="hex">GetField  Return_Void</text>
-      <text x="688" y="242" class="hex">0x00401000  [REMAPPED]</text>
+    <!-- Right disassembly stream -->
+    <g class="col-right">
+      <text x="965" y="72" class="hex-col">7F 45 4C 46 02 01 01 00</text>
+      <text x="965" y="96" class="hex-col">aload_0  invokevirtual</text>
+      <text x="965" y="120" class="hex-col">getfield  putfield  ret</text>
+      <text x="965" y="248" class="hex-col">sub_140012A0 proc near</text>
+      <text x="965" y="272" class="hex-col">mov rax, [rcx+18h]</text>
+      <text x="965" y="296" class="hex-col">[REMAP // CLEAN_AST]</text>
     </g>
 
-    <!-- Animated scan sweep -->
-    <rect class="scanline" x="0" y="2" width="260" height="256" fill="url(#scan)"/>
+    <!-- Sweep beam -->
+    <rect class="scan" x="0" y="3" width="320" height="374" fill="url(#sweepGrad)"/>
 
-    <!-- Top accent bar -->
-    <rect x="0" y="2" width="900" height="3" fill="url(#accent)"/>
+    <!-- Top gradient edge -->
+    <rect x="3" y="3" width="1194" height="3.5" fill="url(#brandGrad)"/>
 
-    <!-- Status pill -->
-    <rect x="330" y="42" width="240" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
-    <circle cx="350" cy="55" r="4" fill="#38bdf8" class="dot"/>
-    <text x="364" y="59" class="badge-text">REVERSING // BYTECODE LAB</text>
+    <!-- Corner brackets -->
+    <path d="M 24 44 L 24 24 L 44 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 1176 44 L 1176 24 L 1156 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 24 336 L 24 356 L 44 356" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 1176 336 L 1176 356 L 1156 356" fill="none" stroke="#c084fc" stroke-width="2" stroke-opacity="0.7"/>
 
-    <!-- Main title -->
-    <text x="450" y="128" text-anchor="middle" class="title">STATIC SOLUTIONS</text>
+    <!-- Top status pill -->
+    <rect x="425" y="34" width="350" height="28" rx="14" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="446" cy="48" r="4" fill="#38bdf8" class="dot"/>
+    <text x="462" y="52" class="pill-text">REVERSE ENGINEERING // BYTECODE LAB</text>
 
-    <!-- Accent underline -->
-    <rect x="310" y="146" width="280" height="2.5" rx="1.25" fill="url(#accent)"/>
+    <!-- Animated geometric prism/reticle mark -->
+    <g>
+      <circle cx="600" cy="108" r="24" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="10 6" stroke-opacity="0.65" class="ring-cw"/>
+      <circle cx="600" cy="108" r="16" fill="none" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="6 5" stroke-opacity="0.75" class="ring-ccw"/>
+      <polygon points="600,97 610,108 600,119 590,108" fill="url(#brandGrad)" opacity="0.9"/>
+    </g>
 
-    <!-- Subtitle -->
-    <text x="450" y="182" text-anchor="middle" class="subtitle">MC CLIENT &amp; SOFTWARE DECOMPILATION  ·  TRILLIUM SOLUTION</text>
+    <!-- Hero Title -->
+    <text x="600" y="196" text-anchor="middle" class="hero-title">STATIC SOLUTIONS</text>
 
-    <!-- Footer tags -->
-    <text x="450" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#64748b">
-      [ JVM BYTECODE ]   [ NATIVE BINARIES ]   [ CLEAN REMAPPING ]   [ OWN PORTAL SOON ]
+    <!-- Glowing accent underline -->
+    <rect x="360" y="214" width="480" height="3" rx="1.5" fill="url(#brandGrad)" class="accent-bar"/>
+
+    <!-- Core tagline -->
+    <text x="600" y="254" text-anchor="middle" class="hero-sub">MC CLIENTS  ·  SOFTWARE DECOMPILATION  ·  CLEAN SOURCE</text>
+
+    <!-- Distribution line -->
+    <text x="600" y="290" text-anchor="middle" class="hero-dist">PUBLISHED ON TRILLIUM SOLUTION   //   OWN WEB PORTAL COMING SOON</text>
+
+    <!-- Bottom telemetry strip -->
+    <line x1="220" y1="322" x2="980" y2="322" stroke="#1e293b" stroke-width="1"/>
+    <text x="600" y="346" text-anchor="middle" class="foot-strip">
+      [ JVM &amp; MIXIN REMAPPING ]     [ NATIVE UNPACKING ]     [ DEOBFUSCATION ]     [ MALWARE AUDIT ]
     </text>
   </g>
 
-  <!-- Outer frame -->
-  <rect class="frame" x="2" y="2" width="896" height="256" rx="14" fill="none" stroke="url(#accent)" stroke-width="1.5"/>
+  <!-- Outer illuminated border -->
+  <rect class="outer-frame" x="3" y="3" width="1194" height="374" rx="18" fill="none" stroke="url(#brandGrad)" stroke-width="1.6"/>
 </svg>
