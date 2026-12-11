@@ -1,281 +1,153 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 512" width="1536" height="512" role="img" aria-label="Static Solutions — MC Clients &amp; Software Decompilation">
   <defs>
-    <!-- Deep cosmic space background -->
-    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#02040a"/>
-      <stop offset="48%" stop-color="#060d1f"/>
-      <stop offset="100%" stop-color="#02050d"/>
+    <linearGradient id="matteBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090d"/>
+      <stop offset="50%" stop-color="#0c1018"/>
+      <stop offset="100%" stop-color="#07090d"/>
     </linearGradient>
 
-    <radialGradient id="nebulaCenter" cx="50%" cy="38%" r="48%">
-      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
-      <stop offset="42%" stop-color="#1d4ed8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#02040a" stop-opacity="0"/>
+    <radialGradient id="topLight" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="60%" stop-color="#1e293b" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#07090d" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="nebulaRight" cx="82%" cy="74%" r="36%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#02040a" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Diagonal laser beam gradients -->
-    <linearGradient id="beamCyan" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.75"/>
-      <stop offset="55%" stop-color="#e0f2fe" stop-opacity="0.95"/>
-      <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
-    </linearGradient>
-
-    <linearGradient id="beamBand" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.11"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- Metallic chrome gradients for shield & wordmark -->
-    <linearGradient id="chromeOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="metalWhite" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="28%" stop-color="#cbd5e1"/>
-      <stop offset="52%" stop-color="#475569"/>
-      <stop offset="76%" stop-color="#e2e8f0"/>
-      <stop offset="100%" stop-color="#64748b"/>
+      <stop offset="70%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
     </linearGradient>
 
-    <linearGradient id="chromeInner" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#94a3b8"/>
-      <stop offset="35%" stop-color="#f8fafc"/>
-      <stop offset="68%" stop-color="#334155"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
 
-    <linearGradient id="shieldCoreBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#09142b"/>
-      <stop offset="50%" stop-color="#040814"/>
-      <stop offset="100%" stop-color="#0a1936"/>
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="chromeWord" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="52%" stop-color="#e2e8f0"/>
-      <stop offset="78%" stop-color="#94a3b8"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
+    <linearGradient id="ruleL" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#475569" stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="cyanBlade" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="45%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="ruleR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#475569" stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="lineFadeL" x1="100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
+    <pattern id="techGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.32"/>
+    </pattern>
 
-    <linearGradient id="lineFadeR" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
-
-    <radialGradient id="flareGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="28%" stop-color="#7dd3fc" stop-opacity="0.8"/>
-      <stop offset="65%" stop-color="#0284c7" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="neonBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <filter id="heavyShadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.9"/>
-    </filter>
-
-    <clipPath id="canvasClip">
-      <rect x="0" y="0" width="1536" height="512" rx="20"/>
+    <clipPath id="clipBox">
+      <rect x="0" y="0" width="1536" height="512" rx="18"/>
     </clipPath>
 
     <style>
-      .word-main {
+      .wm-top {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 76px;
+        font-size: 74px;
         font-weight: 900;
-        letter-spacing: 14px;
-        fill: url(#chromeWord);
+        letter-spacing: 16px;
+        fill: url(#metalWhite);
       }
-      .word-sub {
+      .wm-sub {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 24px;
+        font-size: 22px;
         font-weight: 700;
-        letter-spacing: 13px;
-        fill: #e2e8f0;
+        letter-spacing: 14px;
+        fill: #cbd5e1;
       }
-      .meta-tag {
+      .mono-hud {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
-        letter-spacing: 3px;
+        letter-spacing: 2.6px;
         fill: #64748b;
       }
-      @keyframes twinkleA {
-        0%, 100% { opacity: 0.25; }
-        50% { opacity: 0.95; }
+      .mono-dim {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        fill: #334155;
       }
-      @keyframes twinkleB {
-        0%, 100% { opacity: 0.85; }
-        50% { opacity: 0.2; }
+      @keyframes shiftUpper {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-3px); }
       }
-      @keyframes flareGlideL {
-        0% { transform: translate(-180px, 115px); opacity: 0; }
-        20% { opacity: 1; }
-        80% { opacity: 1; }
-        100% { transform: translate(420px, -270px); opacity: 0; }
+      @keyframes shiftLower {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(3px); }
       }
-      @keyframes flareGlideR {
-        0% { transform: translate(-220px, 140px); opacity: 0; }
-        20% { opacity: 1; }
-        80% { opacity: 1; }
-        100% { transform: translate(380px, -245px); opacity: 0; }
+      @keyframes sweepBar {
+        0% { transform: translateX(-320px) skewX(-20deg); }
+        100% { transform: translateX(1850px) skewX(-20deg); }
       }
-      @keyframes crestFloat {
-        0%, 100% { transform: translateY(-2.5px); }
-        50% { transform: translateY(2.5px); }
-      }
-      @keyframes corePulse {
-        0%, 100% { opacity: 0.78; }
+      @keyframes slicePulse {
+        0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
       }
-      .stars-a { animation: twinkleA 4.2s ease-in-out infinite; }
-      .stars-b { animation: twinkleB 5.6s ease-in-out infinite; }
-      .flare-l { animation: flareGlideL 5.5s ease-in-out infinite; }
-      .flare-r { animation: flareGlideR 6.8s ease-in-out infinite 1.5s; }
-      .crest { animation: crestFloat 5s ease-in-out infinite; }
-      .energy-slit { animation: corePulse 2.8s ease-in-out infinite; }
+      .s-upper { animation: shiftUpper 5.5s ease-in-out infinite; }
+      .s-lower { animation: shiftLower 5.5s ease-in-out infinite; }
+      .sweep { animation: sweepBar 8s ease-in-out infinite; }
+      .slice { animation: slicePulse 3.2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#canvasClip)">
-    <!-- Deep cosmic backdrop -->
-    <rect x="0" y="0" width="1536" height="512" fill="url(#spaceBg)"/>
-    <rect x="0" y="0" width="1536" height="512" fill="url(#nebulaCenter)"/>
-    <rect x="0" y="0" width="1536" height="512" fill="url(#nebulaRight)"/>
+  <g clip-path="url(#clipBox)">
+    <!-- Background & precision engineering grid -->
+    <rect x="0" y="0" width="1536" height="512" fill="url(#matteBg)"/>
+    <rect x="0" y="0" width="1536" height="512" fill="url(#techGrid)"/>
+    <rect x="0" y="0" width="1536" height="512" fill="url(#topLight)"/>
 
-    <!-- Starfield layer A -->
-    <g class="stars-a" fill="#e0f2fe">
-      <circle cx="88" cy="64" r="1.4"/>
-      <circle cx="174" cy="142" r="2.1"/>
-      <circle cx="242" cy="82" r="1.2"/>
-      <circle cx="318" cy="212" r="1.8"/>
-      <circle cx="122" cy="318" r="1.5"/>
-      <circle cx="218" cy="436" r="2.2"/>
-      <circle cx="412" cy="96" r="1.4"/>
-      <circle cx="490" cy="410" r="1.7"/>
-      <circle cx="1044" cy="74" r="1.8"/>
-      <circle cx="1136" cy="188" r="1.3"/>
-      <circle cx="1228" cy="92" r="2.0"/>
-      <circle cx="1312" cy="276" r="1.5"/>
-      <circle cx="1438" cy="144" r="2.1"/>
-      <circle cx="1396" cy="392" r="1.8"/>
-      <circle cx="1180" cy="434" r="1.4"/>
-      <circle cx="984" cy="346" r="1.6"/>
+    <!-- Subtle architectural crosshairs & diagonals -->
+    <line x1="0" y1="512" x2="512" y2="0" stroke="#1e293b" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="1024" y1="512" x2="1536" y2="0" stroke="#1e293b" stroke-width="1" stroke-opacity="0.45"/>
+
+    <!-- Minimal corner HUD labels -->
+    <text x="44" y="46" class="mono-dim">STUDIO // STATIC SOLUTIONS</text>
+    <text x="1492" y="46" text-anchor="end" class="mono-dim">REV-LAB // 0xCAFEBABE</text>
+
+    <!-- Corner registration marks -->
+    <path d="M 30 68 L 30 30 L 68 30" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 1506 68 L 1506 30 L 1468 30" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 30 444 L 30 482 L 68 482" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 1506 444 L 1506 482 L 1468 482" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Moving subtle glass sheen -->
+    <rect class="sweep" x="0" y="0" width="240" height="512" fill="url(#sheenGrad)"/>
+
+    <!-- Custom Minimalist Sheared-S Monogram Mark + Precision Brackets -->
+    <g>
+      <!-- Left & Right Code/Decompiler Brackets -->
+      <path d="M 684 94 L 664 94 L 664 218 L 684 218" fill="none" stroke="#475569" stroke-width="3"/>
+      <path d="M 852 94 L 872 94 L 872 218 L 852 218" fill="none" stroke="#475569" stroke-width="3"/>
+
+      <!-- Upper Geometric S Blade (Pure White/Chrome) -->
+      <polygon class="s-upper" points="830,86 732,86 706,112 706,152 804,152 784,130 732,130 732,110 806,110" fill="url(#metalWhite)"/>
+
+      <!-- Lower Geometric S Blade (Clean Electric Cyan) -->
+      <polygon class="s-lower" points="706,226 804,226 830,200 830,160 732,160 752,182 804,182 804,202 730,202" fill="url(#accentCyan)"/>
+
+      <!-- Clean horizontal decompile slice hairline -->
+      <rect class="slice" x="692" y="155" width="152" height="2" fill="#38bdf8"/>
     </g>
 
-    <!-- Starfield layer B -->
-    <g class="stars-b" fill="#7dd3fc">
-      <circle cx="64" cy="224" r="1.8"/>
-      <circle cx="146" cy="462" r="1.2"/>
-      <circle cx="294" cy="322" r="2.2"/>
-      <circle cx="386" cy="154" r="1.5"/>
-      <circle cx="458" cy="278" r="1.3"/>
-      <circle cx="534" cy="68" r="1.6"/>
-      <circle cx="1008" cy="216" r="1.4"/>
-      <circle cx="1096" cy="368" r="2.0"/>
-      <circle cx="1264" cy="184" r="1.6"/>
-      <circle cx="1348" cy="88" r="1.3"/>
-      <circle cx="1462" cy="284" r="2.3"/>
-      <circle cx="1474" cy="448" r="1.4"/>
-      <circle cx="1282" cy="458" r="1.9"/>
-    </g>
+    <!-- Main Typography Lockup -->
+    <text x="774" y="330" text-anchor="middle" class="wm-top">STATIC</text>
 
-    <!-- Bokeh blue highlights -->
-    <circle cx="188" cy="112" r="10" fill="url(#flareGlow)" opacity="0.45"/>
-    <circle cx="1346" cy="124" r="12" fill="url(#flareGlow)" opacity="0.4"/>
-    <circle cx="1440" cy="410" r="14" fill="url(#flareGlow)" opacity="0.35"/>
+    <line x1="450" y1="376" x2="608" y2="376" stroke="url(#ruleL)" stroke-width="1.5"/>
+    <text x="774" y="384" text-anchor="middle" class="wm-sub">SOLUTIONS</text>
+    <line x1="928" y1="376" x2="1086" y2="376" stroke="url(#ruleR)" stroke-width="1.5"/>
 
-    <!-- Left diagonal light ribbons -->
-    <polygon points="0,486 580,112 640,148 0,512" fill="url(#beamBand)"/>
-    <line x1="0" y1="435" x2="670" y2="5" stroke="url(#beamCyan)" stroke-width="1.4" opacity="0.55"/>
-    <line x1="0" y1="485" x2="695" y2="38" stroke="url(#beamCyan)" stroke-width="2.6" filter="url(#neonBlur)" opacity="0.85"/>
-    <line x1="25" y1="512" x2="720" y2="65" stroke="url(#beamCyan)" stroke-width="1.2" opacity="0.45"/>
-
-    <!-- Moving flare on left beam -->
-    <g class="flare-l">
-      <ellipse cx="295" cy="296" rx="44" ry="18" transform="rotate(-32.7 295 296)" fill="url(#flareGlow)"/>
-      <circle cx="295" cy="296" r="4" fill="#ffffff"/>
-    </g>
-
-    <!-- Right diagonal light ribbons -->
-    <polygon points="880,512 1536,88 1536,158 985,512" fill="url(#beamBand)"/>
-    <line x1="825" y1="512" x2="1536" y2="55" stroke="url(#beamCyan)" stroke-width="1.3" opacity="0.5"/>
-    <line x1="895" y1="512" x2="1536" y2="100" stroke="url(#beamCyan)" stroke-width="2.6" filter="url(#neonBlur)" opacity="0.85"/>
-    <line x1="980" y1="512" x2="1536" y2="155" stroke="url(#beamCyan)" stroke-width="1.2" opacity="0.45"/>
-
-    <!-- Moving flare on right beam -->
-    <g class="flare-r">
-      <ellipse cx="1185" cy="326" rx="46" ry="18" transform="rotate(-32.7 1185 326)" fill="url(#flareGlow)"/>
-      <circle cx="1185" cy="326" r="4" fill="#ffffff"/>
-    </g>
-
-    <!-- Central Chrome Hexagon Shield + Fractured S-Core Emblem -->
-    <g class="crest" filter="url(#heavyShadow)">
-      <!-- Outer chrome bezel -->
-      <polygon points="768,40 888,109 888,247 768,316 648,247 648,109" fill="url(#chromeOuter)"/>
-      <!-- Dark step recess -->
-      <polygon points="768,52 877,115 877,241 768,304 659,241 659,115" fill="#0b1326"/>
-      <!-- Inner silver ring -->
-      <polygon points="768,60 870,119 870,237 768,296 666,237 666,119" fill="url(#chromeInner)"/>
-      <!-- Inner cavity -->
-      <polygon points="768,70 861,124 861,232 768,286 675,232 675,124" fill="url(#shieldCoreBg)"/>
-      <!-- Fine neon inner perimeter -->
-      <polygon points="768,76 856,127 856,229 768,280 680,229 680,127" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.7"/>
-
-      <!-- Subtle internal hex circuit ticks -->
-      <line x1="768" y1="76" x2="768" y2="96" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55"/>
-      <line x1="768" y1="260" x2="768" y2="280" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55"/>
-
-      <!-- Fractured Cyber-S Monogram inside shield -->
-      <!-- Upper chrome-cyan S segment -->
-      <polygon points="818,122 742,122 714,152 742,175 796,175 778,155 744,155 754,142 802,142" fill="url(#chromeWord)"/>
-      <!-- Lower chrome-cyan S segment -->
-      <polygon points="718,234 794,234 822,204 794,181 740,181 758,201 792,201 782,214 734,214" fill="url(#cyanBlade)"/>
-
-      <!-- Glowing cyan fracture beam splitting the S -->
-      <g class="energy-slit" filter="url(#neonBlur)">
-        <line x1="726" y1="178" x2="810" y2="178" stroke="#7dd3fc" stroke-width="2.6"/>
-        <circle cx="768" cy="178" r="4" fill="#ffffff"/>
-      </g>
-    </g>
-
-    <!-- Studio Wordmark Lockup -->
-    <text x="768" y="396" text-anchor="middle" filter="url(#heavyShadow)" class="word-main">STATIC</text>
-
-    <!-- Flanking glowing lines + SOLUTIONS -->
-    <line x1="450" y1="436" x2="604" y2="436" stroke="url(#lineFadeL)" stroke-width="2"/>
-    <text x="768" y="445" text-anchor="middle" class="word-sub">SOLUTIONS</text>
-    <line x1="932" y1="436" x2="1086" y2="436" stroke="url(#lineFadeR)" stroke-width="2"/>
-
-    <!-- Crisp bottom micro label -->
-    <text x="768" y="486" text-anchor="middle" class="meta-tag">MC CLIENTS  ·  SOFTWARE DECOMPILATION  ·  TRILLIUM SOLUTION</text>
+    <!-- Minimal bottom descriptor -->
+    <text x="768" y="454" text-anchor="middle" class="mono-hud">MC CLIENTS  ·  SOFTWARE DECOMPILATION  ·  TRILLIUM SOLUTION</text>
   </g>
 
-  <!-- Subtle dark-blue outer rim -->
-  <rect x="0.75" y="0.75" width="1534.5" height="510.5" rx="20" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1534.5" height="510.5" rx="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 </svg>
